@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: On Use WTF (DaylightUI Plugin)
+## Notes: What do all your on-use items even do? A button for each piece of gear you're wearing that has a "Use:" effect, with what it does written beside it, and the gear in your bags that has one.
+## IconTexture: Interface\AddOns\OnUseWTF\icon.png
+## Author: Garreth Stonecrash
+## Version: 1.0.0
+## Dependencies: DaylightUI
+## Category: DaylightUI Plugins
+## Group: OnUseWTF
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/illepic/DaylightUI-OnUseWTF
+## X-Curse-Project-ID: 1895951
+
+OnUseWTF.lua

@@ -1,0 +1,28 @@
+# Push a tag (vX.Y.Z) and the BigWigs packager builds the zip, makes the GitHub
+# release and uploads it to CurseForge (project id from the .toc). Tags with
+# "beta" or "alpha" in them go up as beta or alpha files.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_KEY }}
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Zip and file name OnUseWTF-vX.Y.Z (without the packager's
+      # "-forever" ending: it's a Forever-only addon).
+      - uses: BigWigsMods/packager@v2
+        with:
+          args: -n "{package-name}-{project-version}:{project-version}"
