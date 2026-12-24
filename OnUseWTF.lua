@@ -2,8 +2,8 @@
 -- effect does written beside it. Under them is a small button for each piece of gear in your
 -- bags that has a "Use:" effect: a click wears it.
 --
--- A click on a button uses the item, in a fight too. The game lets no gear but weapons change
--- in a fight, so the buttons are laid out between fights.
+-- A click on a button or on its text uses the item, in a fight too. The game lets no gear but
+-- weapons change in a fight, so the buttons are laid out between fights.
 --
 -- Its settings are on the plugin's own page in Daylight UI's options (Plugins > On Use WTF).
 -- Built on Daylight UI's public API (DaylightUI/API.md): a module page, RegisterMover,
@@ -364,6 +364,9 @@ local function layout()
             local high = math.max(size, row.text:GetStringHeight())
             local top = (high - size) / 2
             place(row, row.art, size, PAD, y + top)
+            -- A click anywhere on the row uses the item: the button's own area reaches over its
+            -- text, and as far up and down as the text does.
+            row:SetHitRectInsets(0, -(GAP + width), -top, -top)
             row.corner:SetSize(mark, mark)
             row.corner:SetShown(showSlot)
             row.start, row.ready, row.lit = nil, nil, nil
